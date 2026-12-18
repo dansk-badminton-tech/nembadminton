@@ -79,7 +79,8 @@ class CreateClubhouseTest extends TestCase
             'clubs' => ['connect' => []],
         ]);
 
-        $this->assertNotNull($response->json('errors'));
+        $this->assertStringContainsString('Field "user" is not defined', $response->json('errors.0.message'));
+        $this->assertSame(1, Clubhouse::query()->count());
         $other->refresh();
         $this->assertSame($otherClubhouse->id, $other->clubhouse_id);
         $this->assertSame([$otherClubhouse->id], $other->clubhouses()->pluck('clubhouses.id')->all());

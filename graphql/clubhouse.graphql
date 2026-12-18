@@ -5,7 +5,7 @@ extend type Query{
 
 extend type Mutation {
     # Create a clubhouse. The logged-in user becomes its only user and it becomes their primary clubhouse.
-    createClubhouse(input: CreateClubhouseInput! @spread) : Clubhouse @guard @field(resolver: "\\App\\GraphQL\\Mutations\\CreateClubhouse@resolve") @event(dispatch: "App\\Events\\ClubhouseCreated")
+    createClubhouse(input: CreateClubhouseInput! @spread) : Clubhouse @guard @field(resolver: "App\\GraphQL\\Mutations\\CreateClubhouse@resolve") @event(dispatch: "App\\Events\\ClubhouseCreated")
 
     # Update a clubhouse
     updateClubhouse(input: UpdateClubhouseInput! @spread) : Clubhouse @guard @update @canFind(ability: "update", find: "id") @hasPermission(name: "edit clubhouse") @event(dispatch: "App\\Events\\ClubhouseUpdated")
