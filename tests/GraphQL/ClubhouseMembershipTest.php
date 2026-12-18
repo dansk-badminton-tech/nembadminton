@@ -42,6 +42,7 @@ class ClubhouseMembershipTest extends TestCase
         return $user->refresh();
     }
 
+    /** The default email matches the one invitationFor() sends to. */
     private function userWithoutClubhouse(string $email = 'invitee@example.com'): User
     {
         return User::factory()->create(['clubhouse_id' => null, 'email' => $email]);

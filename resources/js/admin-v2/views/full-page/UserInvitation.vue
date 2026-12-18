@@ -190,7 +190,7 @@ export default {
                         {
                             duration: 6000,
                             type: 'is-danger',
-                            message: `Kunne ikke acceptere invitationen. ${reasons}`.trim()
+                            message: reasons || 'Kunne ikke acceptere invitationen.'
                         })
 
                 })

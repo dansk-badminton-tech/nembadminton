@@ -59,7 +59,7 @@ class Invitation
 
     private function isSentTo(User $user, InvitationModel $invitation): bool
     {
-        return mb_strtolower(trim($user->email)) === mb_strtolower(trim((string) $invitation->invitee_email));
+        return mb_strtolower($user->email) === mb_strtolower((string) $invitation->invitee_email);
     }
 
     private function assignRole(User $user, InvitationModel $invitation): void
