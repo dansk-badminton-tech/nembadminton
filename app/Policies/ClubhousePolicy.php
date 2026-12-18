@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\Permission;
 use App\Models\Clubhouse;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -10,12 +11,12 @@ class ClubhousePolicy
 {
     public function viewUsers(User $actor, Clubhouse $target): bool
     {
-        return $actor->hasPermissionTo('edit clubhouse');
+        return $actor->clubhouse_id === $target->id && $actor->hasPermissionTo(Permission::EDIT_CLUBHOUSE);
     }
 
     public function viewInvitations(User $actor, Clubhouse $target): bool
     {
-        return $actor->hasPermissionTo('edit clubhouse');
+        return $actor->clubhouse_id === $target->id && $actor->hasPermissionTo(Permission::EDIT_CLUBHOUSE);
     }
 
     /**
