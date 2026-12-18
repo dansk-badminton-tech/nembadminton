@@ -4,6 +4,7 @@ import {getCurrentSeason} from "@/helpers.js";
 import Teams from "@/views/cancellation/Teams.vue";
 import MemberSearchCancellation from "./MemberSearchCancellation.vue";
 import TeamMatchCalendar from "@/views/calendar/TeamMatchCalendar.vue";
+import {plainText} from "@/views/cancellation/plain-text.js";
 
 export default {
     name: "CancellationPublic",
@@ -175,7 +176,7 @@ export default {
                                                 ${resolveSelectedDatesIntoHtml}
                                                </ul>
                                                <hr>
-                                               Besked: ${this.form.additionalInfo || 'Ingen besked'}
+                                               Besked: ${this.form.additionalInfo ? plainText(this.form.additionalInfo) : 'Ingen besked'}
                                                </div>`,
                                                cancelText: 'Tilbage',
                                                confirmText: 'Send afbud',
