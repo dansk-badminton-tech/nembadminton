@@ -104,7 +104,7 @@ class TeamRoundScenarioLifecycleTest extends DuskTestCase
                 ->click('@promote-scenario-button')
                 ->waitFor('.dialog')
                 ->assertSeeIn('.dialog', "Er du sikker på, at du vil gøre \"{$name}\" til den officielle holdopstilling?")
-                ->assertMissing('.dialog .media-content b');
+                ->assertMissing('.dialog .modal-card-body b');
         });
     }
 }
