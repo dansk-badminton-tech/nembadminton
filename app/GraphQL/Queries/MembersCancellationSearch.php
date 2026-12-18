@@ -28,7 +28,7 @@ class MembersCancellationSearch
         $clubIds = $collector->clubs()->pluck('clubs.id')->all();
 
         return Member::query()
-            ->scopes(['clubs' => [$clubIds]])
+            ->clubs($clubIds)
             ->when($args['name'] ?? null, fn (Builder $query, string $name) => $query->where('name', 'like', '%'.$name.'%'))
             ->orderBy('name');
     }
