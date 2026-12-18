@@ -16,12 +16,19 @@ class Invitation
      */
     public function acceptInvitation($rootValue, array $args, GraphQLContext $context, ResolveInfo $resolveInfo)
     {
+        /** @var User $user */
+        $user = $context->user();
         $invitation = $this->findAnswerableInvitation($args['token']);
+
+        if (! $this->isSentTo($user, $invitation)) {
+            throw new UserError('Invitationen er sendt til en anden e-mail end den, du er logget ind med');
+        }
+
         $invitation->accept();
         $invitation->saveOrFail();
 
-        $this->connectClubhouse($context->user(), $invitation);
-        $this->assignRole($context->user(), $invitation);
+        $this->connectClubhouse($user, $invitation);
+        $this->assignRole($user, $invitation);
 
         return $invitation;
     }
@@ -48,6 +55,11 @@ class Invitation
         }
 
         return $invitation;
+    }
+
+    private function isSentTo(User $user, InvitationModel $invitation): bool
+    {
+        return mb_strtolower(trim($user->email)) === mb_strtolower(trim((string) $invitation->invitee_email));
     }
 
     private function assignRole(User $user, InvitationModel $invitation): void

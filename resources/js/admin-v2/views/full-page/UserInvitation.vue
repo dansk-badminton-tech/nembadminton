@@ -58,7 +58,7 @@
 <script>
 import gql from "graphql-tag"
 import CardComponent from "../../components/CardComponent.vue";
-import {roles} from "@/helpers";
+import {roles, extractErrorMessages} from "@/helpers";
 import ME from "../../../queries/me.gql";
 import {emit as emitAppEvent} from '@/store/events'
 
@@ -183,12 +183,14 @@ export default {
                 .then(res => {
                     this.$router.push({name: 'home', params: {clubhouseId: this.invitation.clubhouse.id}})
                 })
-                .catch(err => {
+                .catch(({graphQLErrors}) => {
+                    // The server says why, e.g. when the invitation was sent to another email
+                    const reasons = extractErrorMessages(graphQLErrors).join(' ')
                     this.$buefy.snackbar.open(
                         {
                             duration: 6000,
                             type: 'is-danger',
-                            message: `Kunne ikke accepter invitationen.`
+                            message: `Kunne ikke acceptere invitationen. ${reasons}`.trim()
                         })
 
                 })
