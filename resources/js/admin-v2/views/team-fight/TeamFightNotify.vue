@@ -1,5 +1,5 @@
 <script>
-
+import {escapeHtml, html} from "@/views/common/plain-text.js";
 import HeroBar from "@/components/HeroBar.vue";
 import TitleBar from "@/components/TitleBar.vue";
 import TeamRoundQuery from "../../../queries/teamRound.graphql";
@@ -303,7 +303,7 @@ export default {
                         this.$buefy.snackbar.open({
                             duration: 8000,
                             type: 'is-warning',
-                            message: `Følgende spillere har ingen konto og blev sprunget over: ${result.skippedPlayers.join(', ')}`
+                            message: html`Følgende spillere har ingen konto og blev sprunget over: ${result.skippedPlayers}`
                         });
                     }
                 } else {
@@ -319,7 +319,7 @@ export default {
                 this.$buefy.snackbar.open({
                     duration: 5000,
                     type: 'is-danger',
-                    message: 'Kunne ikke sende beskeden: ' + errorMessages.join(', ')
+                    message: html`Kunne ikke sende beskeden: ${errorMessages}`
                 })
             }).finally(() => {
                 this.loading = false;
@@ -402,7 +402,7 @@ export default {
                 <div class="content">
                     <p>Er du sikker på, at du vil bruge denne skabelon?</p>
                     <div class="notification is-light italic">
-                        "${predefined.text}"
+                        "${escapeHtml(predefined.text)}"
                     </div>
                     ${this.message && this.message.trim() !== '' ? '<p class="has-text-danger"><strong>Bemærk:</strong> Dette vil overskrive din nuværende besked.</p>' : ''}
                 </div>

@@ -1,4 +1,5 @@
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import gql from "graphql-tag";
 import {getCurrentSeason} from "@/helpers.js";
 import Teams from "@/views/cancellation/Teams.vue";
@@ -175,7 +176,7 @@ export default {
                                                 ${resolveSelectedDatesIntoHtml}
                                                </ul>
                                                <hr>
-                                               Besked: ${this.form.additionalInfo || 'Ingen besked'}
+                                               Besked: ${escapeHtml(this.form.additionalInfo || 'Ingen besked')}
                                                </div>`,
                                                cancelText: 'Tilbage',
                                                confirmText: 'Send afbud',

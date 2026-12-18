@@ -79,4 +79,32 @@ class TeamRoundScenarioLifecycleTest extends DuskTestCase
                 ->assertMissing('@scenario-selector-dropdown');
         });
     }
+
+    public function test_scenario_name_with_markup_characters_is_shown_as_written_in_dialogs(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $createPage = new TeamFightCreatePage(Clubhouse::firstOrFail()->id);
+            $name = '<b>Plan</b> & Co';
+
+            $browser->visit(new LoginPage())
+                ->loginSPA('testing@gmail.com', 'Test1234')
+                ->visit($createPage)
+                ->on($createPage)
+                ->waitUntilEnabled('@name-input')
+                ->type('@name-input', 'Scenario name journey')
+                ->setRound(1)
+                ->selectDate(7, 2025, 14)
+                ->selectRankingByText('Juli 2025')
+                ->click('@submit-button')
+                ->waitForText('Dit hold er gemt')
+                ->on(new TeamFightEditPage());
+
+            $browser->createScenarioFromOfficial($name)
+                ->waitForTextIn('.toast', "Scenariet \"{$name}\" blev oprettet.")
+                ->click('@promote-scenario-button')
+                ->waitFor('.dialog')
+                ->assertSeeIn('.dialog', "Er du sikker på, at du vil gøre \"{$name}\" til den officielle holdopstilling?")
+                ->assertMissing('.dialog .media-content b');
+        });
+    }
 }

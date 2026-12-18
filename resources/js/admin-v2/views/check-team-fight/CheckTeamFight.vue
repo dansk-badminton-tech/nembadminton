@@ -159,6 +159,7 @@
 </template>
 
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import BadmintonPlayerClubs from "../../components/badminton-player/BadmintonPlayerClubs.vue";
 import BadmintonPlayerTeamFights from "../../components/badminton-player/BadmintonPlayerTeamFights.vue";
 import gql from "graphql-tag";
@@ -462,7 +463,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateCrossSquads) <br/> ${error.graphQLErrors.map((error) => {return error.message}).join(', ')}`,
+                    message: `Noget gik galt under valideringen af holdet (validateCrossSquads) <br/> ${escapeHtml(error.graphQLErrors.map((error) => {return error.message}).join(', '))}`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })
@@ -503,7 +504,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateSquads) <br/> ${error.graphQLErrors.map((error) => {return error.message}).join(', ')}`,
+                    message: `Noget gik galt under valideringen af holdet (validateSquads) <br/> ${escapeHtml(error.graphQLErrors.map((error) => {return error.message}).join(', '))}`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })
@@ -534,7 +535,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateTooYoungPlayers) <br/> ${error.graphQLErrors.map((error) => {return error.message}).join(', ')}`,
+                    message: `Noget gik galt under valideringen af holdet (validateTooYoungPlayers) <br/> ${escapeHtml(error.graphQLErrors.map((error) => {return error.message}).join(', '))}`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })

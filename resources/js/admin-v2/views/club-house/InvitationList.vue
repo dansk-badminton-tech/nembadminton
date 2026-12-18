@@ -1,4 +1,5 @@
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import CardComponent from "@/components/CardComponent.vue";
 import CreateInvitationModal from "@/views/club-house/CreateInvitationModal.vue";
 import gql from "graphql-tag";
@@ -44,7 +45,7 @@ export default {
         showInvitation(invitation){
             this.$buefy.dialog.alert({
                                         title: 'Invitation url',
-                                         message: invitation.url
+                                         message: escapeHtml(invitation.url)
             })
         }
     }

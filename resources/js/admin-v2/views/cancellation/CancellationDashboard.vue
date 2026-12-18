@@ -1,4 +1,5 @@
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import HeroBar from "@/components/HeroBar.vue";
 import TitleBar from "@/components/TitleBar.vue";
 import cancellationCollectorQuery from "../../../queries/cancellationCollector.gql";
@@ -165,7 +166,7 @@ export default {
         showEmail(row) {
             this.$buefy.dialog.alert({
                                          title: 'Email som har meldt afbud',
-                                         message: row.email || 'Ingen email tilgængelig.',
+                                         message: escapeHtml(row.email || 'Ingen email tilgængelig.'),
                                          confirmText: 'OK',
                                          type: 'is-info',
                                          canCancel: true

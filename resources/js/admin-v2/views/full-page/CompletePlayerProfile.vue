@@ -48,6 +48,7 @@
 </template>
 
 <script>
+import {html} from "@/views/common/plain-text.js";
 import { defineComponent } from 'vue'
 import CardComponent from "@/components/CardComponent.vue"
 import MemberSearchAutocomplete from "@/components/MemberSearchAutocomplete.vue"
@@ -109,7 +110,7 @@ export default defineComponent({
             }).catch(({ graphQLErrors }) => {
                 let errors = extractErrors(graphQLErrors)
                 this.$buefy.snackbar.open({
-                    message: "Kunne ikke opdatere din profil. " + errors.join(', '),
+                    message: html`Kunne ikke opdatere din profil. ${errors}`,
                     type: 'is-danger',
                     duration: 5000
                 })
