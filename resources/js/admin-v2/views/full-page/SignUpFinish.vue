@@ -67,12 +67,6 @@ export default {
                     input: {
                         name: this.name,
                         email: this.email,
-                        user: {
-                            connect: [this.me.id]
-                        },
-                        users: {
-                            connect: [this.me.id]
-                        },
                         clubs: {
                             connect: [this.clubId]
                         }
