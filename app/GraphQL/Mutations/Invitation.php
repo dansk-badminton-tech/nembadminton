@@ -17,6 +17,12 @@ class Invitation
     public function acceptInvitation($rootValue, array $args, GraphQLContext $context, ResolveInfo $resolveInfo)
     {
         $invitation = $this->findAnswerableInvitation($args['token']);
+
+        // An invitation is for someone else; the inviter keeps the roles they have
+        if ((int) $invitation->invited_by === (int) $context->user()->getAuthIdentifier()) {
+            throw new UserError('Du kan ikke acceptere en invitation, du selv har sendt');
+        }
+
         $invitation->accept();
         $invitation->saveOrFail();
 

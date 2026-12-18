@@ -36,7 +36,7 @@
 <script>
 
 import gql from "graphql-tag";
-import {roles} from "@/helpers"
+import {invitableRoles} from "@/views/club-house/invitable-roles.js"
 import clubhouse from "@/../queries/clubhouse.gql"
 
 export default {
@@ -48,9 +48,13 @@ export default {
             formData: {
                 email: '',
                 role: 'COACH'
-            },
-            roles
+            }
         };
+    },
+    computed: {
+        roles() {
+            return invitableRoles(this.user?.roles)
+        }
     },
     methods: {
         handleSubmit() {

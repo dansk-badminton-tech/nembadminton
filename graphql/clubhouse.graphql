@@ -11,7 +11,7 @@ extend type Mutation {
     updateClubhouse(input: UpdateClubhouseInput! @spread) : Clubhouse @guard @update @canFind(ability: "update", find: "id") @hasPermission(name: "edit clubhouse") @event(dispatch: "App\\Events\\ClubhouseUpdated")
 
     # Send an invitation to a user
-    invite(input: CreateInvitationInput! @spread) : Invitation @create @guard @hasPermission(name: "edit clubhouse") @inject(context: "user.id", name: "invited_by") @inject(context: "user.clubhouse_id", name: "clubhouse_id") @event(dispatch: "App\\Events\\InvitationCreated")
+    invite(input: CreateInvitationInput! @spread) : Invitation @create @guard @hasPermission(name: "edit clubhouse") @canModel(ability: "create", injectArgs: true) @inject(context: "user.id", name: "invited_by") @inject(context: "user.clubhouse_id", name: "clubhouse_id") @event(dispatch: "App\\Events\\InvitationCreated")
 
     # Accept an invitation
     acceptInvitation(token: ID!): Invitation @guard @field(resolver: "\\App\\GraphQL\\Mutations\\Invitation@acceptInvitation")

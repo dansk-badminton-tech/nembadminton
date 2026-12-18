@@ -113,4 +113,103 @@ class InvitationTest extends TestCase
 
         $this->assertSame('pending', $invitation->refresh()->status);
     }
+
+    private function inviteMutation(string $email, string $role): TestResponse
+    {
+        return $this->graphQL(/** @lang GraphQL */ '
+            mutation($input: CreateInvitationInput!) {
+                invite(input: $input) { id role status }
+            }
+        ', ['input' => ['email' => $email, 'role' => $role]]);
+    }
+
+    #[Test]
+    public function a_coach_cannot_invite_a_club_admin(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $coach = $this->userInClubhouse($clubhouse, Role::COACH);
+
+        $this->actingAs($coach, 'api');
+
+        $this->inviteMutation('invitee@example.com', 'CLUB_ADMIN')
+            ->assertGraphQLErrorMessage('This action is unauthorized.');
+
+        $this->assertDatabaseMissing('invitations', ['invitee_email' => 'invitee@example.com']);
+    }
+
+    #[Test]
+    public function a_coach_can_invite_a_coach_or_a_player(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $coach = $this->userInClubhouse($clubhouse, Role::COACH);
+
+        $this->actingAs($coach, 'api');
+
+        $this->inviteMutation('coach@example.com', 'COACH')
+            ->assertJsonMissingPath('errors')
+            ->assertJsonPath('data.invite.role', 'coach');
+        $this->inviteMutation('player@example.com', 'PLAYER')
+            ->assertJsonMissingPath('errors')
+            ->assertJsonPath('data.invite.role', 'player');
+    }
+
+    #[Test]
+    public function a_club_admin_can_invite_a_club_admin(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $admin = $this->userInClubhouse($clubhouse, Role::CLUB_ADMIN);
+
+        $this->actingAs($admin, 'api');
+
+        $this->inviteMutation('invitee@example.com', 'CLUB_ADMIN')
+            ->assertJsonMissingPath('errors')
+            ->assertJsonPath('data.invite.role', 'club-admin');
+
+        $this->assertDatabaseHas('invitations', [
+            'invitee_email' => 'invitee@example.com',
+            'clubhouse_id' => $clubhouse->id,
+        ]);
+    }
+
+    #[Test]
+    public function being_club_admin_in_another_clubhouse_does_not_let_a_coach_invite_a_club_admin(): void
+    {
+        $ownClubhouse = Clubhouse::factory()->create();
+        $otherClubhouse = Clubhouse::factory()->create();
+        $coach = $this->userInClubhouse($ownClubhouse, Role::COACH);
+        setPermissionsTeamId($otherClubhouse->id);
+        $coach->assignRole(Role::CLUB_ADMIN->value);
+        $coach->clubhouses()->attach([$ownClubhouse->id, $otherClubhouse->id]);
+        setPermissionsTeamId($ownClubhouse->id);
+        $coach->unsetRelation('roles');
+
+        $this->actingAs($coach, 'api');
+
+        $this->inviteMutation('invitee@example.com', 'CLUB_ADMIN')
+            ->assertGraphQLErrorMessage('This action is unauthorized.');
+
+        $this->assertDatabaseMissing('invitations', ['invitee_email' => 'invitee@example.com']);
+    }
+
+    #[Test]
+    public function a_user_cannot_accept_an_invitation_they_created(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $coach = $this->userInClubhouse($clubhouse, Role::COACH);
+        // Made before invitations were limited to the inviter's own roles
+        $invitation = $this->invitationFor($clubhouse, $coach, Role::CLUB_ADMIN->value);
+
+        $this->actingAs($coach, 'api');
+
+        $this->graphQL(/** @lang GraphQL */ '
+            mutation($token: ID!) {
+                acceptInvitation(token: $token) { id status }
+            }
+        ', ['token' => $invitation->token])
+            ->assertGraphQLErrorMessage('Du kan ikke acceptere en invitation, du selv har sendt');
+
+        $this->assertSame('pending', $invitation->refresh()->status);
+        setPermissionsTeamId($clubhouse->id);
+        $this->assertSame([Role::COACH->value], $coach->refresh()->getRoleNames()->all());
+    }
 }
