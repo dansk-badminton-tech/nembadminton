@@ -47,7 +47,7 @@ export default {
             isSubmitting: false,
             formData: {
                 email: '',
-                role: 'COACH'
+                role: null
             }
         };
     },
@@ -55,6 +55,9 @@ export default {
         roles() {
             return invitableRoles(this.user?.roles)
         }
+    },
+    created() {
+        this.formData.role = this.roles.find(role => role.value === 'COACH')?.value ?? this.roles[0]?.value ?? null
     },
     methods: {
         handleSubmit() {

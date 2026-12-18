@@ -47,6 +47,7 @@ class InvitationPolicy
             return false;
         }
 
+        // Roles in the User's current Clubhouse: SetClubhouseId sets the permission team per request
         return $user->getRoleNames()
             ->map(fn (string $name) => Role::tryFrom($name))
             ->filter()

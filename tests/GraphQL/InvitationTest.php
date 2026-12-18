@@ -212,4 +212,26 @@ class InvitationTest extends TestCase
         setPermissionsTeamId($clubhouse->id);
         $this->assertSame([Role::COACH->value], $coach->refresh()->getRoleNames()->all());
     }
+
+    #[Test]
+    public function an_invitation_to_a_role_above_the_inviters_cannot_be_accepted(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $coach = $this->userInClubhouse($clubhouse, Role::COACH);
+        // Made before invitations were limited to the inviter's own roles
+        $invitation = $this->invitationFor($clubhouse, $coach, Role::CLUB_ADMIN->value);
+        $invitee = User::factory()->create(['email' => 'invitee@example.com']);
+
+        $this->actingAs($invitee, 'api');
+
+        $this->graphQL(/** @lang GraphQL */ '
+            mutation($token: ID!) {
+                acceptInvitation(token: $token) { id status }
+            }
+        ', ['token' => $invitation->token])
+            ->assertGraphQLErrorMessage('Invitationen er ikke længere gyldig');
+
+        $this->assertSame('pending', $invitation->refresh()->status);
+        $this->assertNull($invitee->refresh()->clubhouse_id);
+    }
 }
