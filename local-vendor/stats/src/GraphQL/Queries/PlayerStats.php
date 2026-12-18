@@ -6,6 +6,7 @@ namespace FlyCompany\Stats\GraphQL\Queries;
 
 use App\Models\Clubhouse;
 use App\Models\Member;
+use App\Models\User;
 use FlyCompany\Members\Enums\Category;
 use FlyCompany\Stats\Stats;
 use GraphQL\Type\Definition\ResolveInfo;
@@ -47,7 +48,10 @@ class PlayerStats
 
     public function highestPointGain($root, array $args, GraphQLContext $context, ResolveInfo $resolveInfo)
     {
-        if ((int) $args['clubhouseId'] !== (int) $context->user()?->clubhouse_id) {
+        /** @var User|null $user */
+        $user = $context->user();
+
+        if ((int) $args['clubhouseId'] !== (int) $user?->clubhouse_id) {
             throw new AuthorizationException;
         }
 
