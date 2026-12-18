@@ -110,7 +110,7 @@
                                 :active="isPlayingToHigh(player) || isPlayingToHighInSquad(player, category.category) || !hasPointsInCategory(player, category.category)"
                                 multilined>
                                 <template v-slot:content>
-                                    <span v-html="resolveLabel(player, category.category, squad.league)"></span>
+                                    <validation-tooltip :sections="resolveLabel(player, category.category, squad.league)"/>
                                 </template>
                                 <div class="is-flex is-justify-content-space-between is-align-items-center ml-2">
                                     <p class="handle" v-bind:class="highlight(player, category.category)">
@@ -307,11 +307,12 @@ import EditPlayerModal from "@/views/team-fight/EditPlayerModal.vue";
 import {isTooYoung, tooYoungMessage} from "./too-young.js";
 import SeasonHistoryModal from "./season-history/SeasonHistoryModal.vue";
 import ReserveSection from "./ReserveSection.vue";
+import ValidationTooltip from "./ValidationTooltip.vue";
 import {quarantineLabel, quarantineTooltip, reserveOn, reserveOnHigherSquad} from "./reserves.js";
 
 export default {
     name: 'TeamTable',
-    components: {EditPlayerModal, EditSquadModal, PlayerSearch, SeasonHistoryModal, ReserveSection},
+    components: {EditPlayerModal, EditSquadModal, PlayerSearch, SeasonHistoryModal, ReserveSection, ValidationTooltip},
     props: {
         version: Date,
         confirmDelete: Function,

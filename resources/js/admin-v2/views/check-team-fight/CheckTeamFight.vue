@@ -137,7 +137,7 @@
                             :key="player.name+props.row.category"
                             :active="isPlayingToHighInLevel(player) || isPlayingToHighInCategory(player, props.row.category) || isTooYoung(player)">
                             <template v-slot:content>
-                                <span v-html="resolveLabel(player, props.row.category, team.squad.league)"></span>
+                                <validation-tooltip :sections="resolveLabel(player, props.row.category, team.squad.league)"/>
                             </template>
                             <p v-bind:class="highlight(player, props.row.category)">{{ player.name }}
                                 ({{findPositions(player, props.row.category) }})
@@ -176,6 +176,7 @@ import RankingListDropdown from "../../components/ranking-list-dropdown/RankingL
 import OptionalRanking from "./OptionalRanking.vue";
 import {determineBadmintonMatchWinner} from "./score.js";
 import ValidationStatus from "@/views/team-fight/ValidationStatus.vue";
+import ValidationTooltip from "@/views/team-fight/ValidationTooltip.vue";
 import {isTooYoung} from "../team-fight/too-young.js";
 import ValidateReservesMutation from "../../../queries/validateReserves.graphql";
 import {filterYouthFromLevel, hasInvalidCategory, hasInvalidLevel, wrapInTeamAndSquads, wrapSquadsInTeamWithoutLeague} from "../team-fight/helper";
@@ -184,6 +185,7 @@ export default {
     name: "CheckTeamFight",
     components: {
         ValidationStatus,
+        ValidationTooltip,
         OptionalRanking,
         RankingListDropdown,
         BadmintonPlayerTeamsMultiSelect,
