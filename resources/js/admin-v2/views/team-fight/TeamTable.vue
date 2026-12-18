@@ -110,7 +110,7 @@
                                 :active="isPlayingToHigh(player) || isPlayingToHighInSquad(player, category.category) || !hasPointsInCategory(player, category.category)"
                                 multilined>
                                 <template v-slot:content>
-                                    <validation-tooltip :sections="resolveLabel(player, category.category, squad.league)"/>
+                                    <validation-tooltip :sections="tooltipSections(player, category.category, squad.league)"/>
                                 </template>
                                 <div class="is-flex is-justify-content-space-between is-align-items-center ml-2">
                                     <p class="handle" v-bind:class="highlight(player, category.category)">
@@ -292,7 +292,7 @@ import {
     isDoubleCategory,
     isPlayingToHighByBadmintonPlayerId,
     isYoungPlayer, parseDate,
-    resolveToolTip
+    validationTooltipSections
 } from "../../helpers";
 import PlayerSearch from "../common/PlayerSearch.vue";
 import EditSquadModal from "./EditSquadModal.vue";
@@ -431,8 +431,8 @@ export default {
         isDouble(category) {
             return isDoubleCategory(category)
         },
-        resolveLabel(player, category, league) {
-            return resolveToolTip(player, category, league, this.playingToHigh, this.playingToHighInSquad)
+        tooltipSections(player, category, league) {
+            return validationTooltipSections(player, category, league, this.playingToHigh, this.playingToHighInSquad)
         },
         isTooYoung(player) {
             return isTooYoung(this.tooYoungPlayers, player);

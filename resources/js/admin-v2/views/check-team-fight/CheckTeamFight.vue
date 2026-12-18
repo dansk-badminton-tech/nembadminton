@@ -137,7 +137,7 @@
                             :key="player.name+props.row.category"
                             :active="isPlayingToHighInLevel(player) || isPlayingToHighInCategory(player, props.row.category) || isTooYoung(player)">
                             <template v-slot:content>
-                                <validation-tooltip :sections="resolveLabel(player, props.row.category, team.squad.league)"/>
+                                <validation-tooltip :sections="tooltipSections(player, props.row.category, team.squad.league)"/>
                             </template>
                             <p v-bind:class="highlight(player, props.row.category)">{{ player.name }}
                                 ({{findPositions(player, props.row.category) }})
@@ -168,7 +168,7 @@ import {
     highlight as simpleHighlight,
     isPlayingToHighByBadmintonPlayerId,
     isYoungPlayer,
-    resolveToolTip,
+    validationTooltipSections,
     swapObject
 } from "../../helpers";
 import BadmintonPlayerTeamsMultiSelect from "../../components/badminton-player/BadmintonPlayerTeamsMultiSelect.vue";
@@ -336,8 +336,8 @@ export default {
             const droppedOnRowIndex = payload.index
             swapObject(this.selectedTeamMatches, this.draggingRowIndex, droppedOnRowIndex)
         },
-        resolveLabel(player, category, league) {
-            return resolveToolTip(player, category, league, this.currentPlayingToHighInLevel, this.currentPlayingToHighInCategory, this.tooYoungPlayers, parseInt(this.season))
+        tooltipSections(player, category, league) {
+            return validationTooltipSections(player, category, league, this.currentPlayingToHighInLevel, this.currentPlayingToHighInCategory, this.tooYoungPlayers, parseInt(this.season))
         },
         isTooYoung(player) {
             return isTooYoung(this.tooYoungPlayers, player);

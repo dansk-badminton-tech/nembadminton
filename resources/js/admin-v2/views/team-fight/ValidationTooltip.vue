@@ -10,7 +10,7 @@
 </template>
 
 <script>
-// Content of a placed player's validation tooltip; sections come from resolveToolTip in helpers.js.
+// Content of a placed player's validation tooltip; sections come from validationTooltipSections in helpers.js.
 export default {
     name: "ValidationTooltip",
     props: {

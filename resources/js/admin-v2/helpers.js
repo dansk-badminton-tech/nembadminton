@@ -262,7 +262,7 @@ export function highlight(playingToHighCrossSquads, playingToHighInSquad, player
  * The sections of a placed player's validation tooltip, rendered by ValidationTooltip.vue.
  * Each section is {text, bold, lines}: a message, optionally followed by one line per player.
  */
-export function resolveToolTip(player, category, league, playingToHighCrossSquads, playingToHighInSquad, tooYoungPlayers = [], seasonStartYear = null) {
+export function validationTooltipSections(player, category, league, playingToHighCrossSquads, playingToHighInSquad, tooYoungPlayers = [], seasonStartYear = null) {
     const sections = []
     const section = (text, {bold = false, lines = []} = {}) => sections.push({text, bold, lines})
     if (isTooYoung(tooYoungPlayers, player)) {
