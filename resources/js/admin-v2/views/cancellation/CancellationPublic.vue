@@ -199,7 +199,7 @@ export default {
         <b-loading v-model="$apollo.queries.badmintonPlayerTeamFightsBulk.loading"></b-loading>
         <form @submit.prevent="confirmCancellation">
             <b-field label="Vælg spiller" message="Der kan kun søges på spillere fra badmintonplayer.dk.">
-                <MemberSearchCancellation dusk="player-search" v-model="form.selectedPlayer" :clubs="cancellationCollectorPublic.clubs"></MemberSearchCancellation>
+                <MemberSearchCancellation dusk="player-search" v-model="form.selectedPlayer" :sharing-id="sharingId"></MemberSearchCancellation>
             </b-field>
             <b-field label="Din email" message="Hertil sendes en kvittering.">
                 <b-input dusk="email-input" placeholder="badminton@badminton.dk" type="email" v-model="form.email" required/>

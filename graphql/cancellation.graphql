@@ -1,9 +1,9 @@
 extend type Query{
+    "Members of the clubs on the cancellation collector with this sharing ID"
     membersCancellationSearch(
-        clubIds: [Int!]! @scope(name: "clubs")
-        name: String @where(operator: "like"),
-        orderBy: _ @orderBy(columns: ["name"])
-    ): [Member!]! @paginate
+        sharingId: String!
+        name: String
+    ): [CancellationMember!]! @paginate(builder: "App\\GraphQL\\Queries\\MembersCancellationSearch")
     cancellationCollector(id: ID! @eq) : CancellationCollector @find @guard @canFind(ability: "view", find: "id")
     cancellationCollectorPublic(sharingId: String! @eq(key: "sharing_id")) : CancellationCollector @find
     cancellationEvents("CancellationCollector ID" id: ID!) : [Event!]! @guard @field(resolver: "App\\GraphQL\\Queries\\CancellationEvents")
@@ -46,6 +46,13 @@ input CancellationCollectionInput {
 input ClubBelongsToMany {
     connect: [ID!]
     sync: [ID!]
+}
+
+"A member that can be picked on the public cancellation page"
+type CancellationMember {
+    id: ID!
+    name: String!
+    refId: String!
 }
 
 type CancellationDate {
