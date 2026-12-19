@@ -65,6 +65,7 @@ class PublicCancellationPage extends Page
             ->type('@message', $message)
             ->click('@submit')
             ->waitForText('Send afbud')
+            ->assertSeeIn('.modal-card-body', $message === '' ? 'Ingen besked' : $message)
             ->click('.modal-card-foot .button.is-success');
     }
 }

@@ -7,6 +7,7 @@ use App\Events\InvitationCreated;
 use App\Mail\Invitation as InvitationMail;
 use App\Models\Clubhouse;
 use App\Models\Invitation;
+use App\Models\TeamRound;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -41,9 +42,10 @@ class ClubhouseMembershipTest extends TestCase
         return $user->refresh();
     }
 
-    private function userWithoutClubhouse(): User
+    /** The default email matches the one invitationFor() sends to. */
+    private function userWithoutClubhouse(string $email = 'invitee@example.com'): User
     {
-        return User::factory()->create(['clubhouse_id' => null]);
+        return User::factory()->create(['clubhouse_id' => null, 'email' => $email]);
     }
 
     private function invitationFor(Clubhouse $clubhouse, User $inviter, Role $role = Role::COACH): Invitation
@@ -154,6 +156,36 @@ class ClubhouseMembershipTest extends TestCase
         $this->clubhouseQuery($otherClubhouse)
             ->assertGraphQLErrorMessage('This action is unauthorized.')
             ->assertJsonPath('data.clubhouse', null);
+    }
+
+    #[Test]
+    public function a_club_admin_cannot_see_another_clubhouses_users_or_invitations_through_its_shared_team_round(): void
+    {
+        $ownClubhouse = Clubhouse::factory()->create();
+        $otherClubhouse = Clubhouse::factory()->create();
+        $admin = $this->userInClubhouse($ownClubhouse, Role::CLUB_ADMIN);
+        $otherAdmin = $this->userInClubhouse($otherClubhouse, Role::CLUB_ADMIN);
+        $this->invitationFor($otherClubhouse, $otherAdmin);
+        $teamRound = TeamRound::factory()->create(['clubhouse_id' => $otherClubhouse->id, 'user_id' => $otherAdmin->id]);
+
+        $this->actingAs($admin, 'api');
+
+        $this->graphQL(/** @lang GraphQL */ '
+            query($id: ID!) {
+                teamRound(id: $id) {
+                    id
+                    clubhouse {
+                        id
+                        users { id }
+                        invitations { id }
+                    }
+                }
+            }
+        ', ['id' => (string) $teamRound->id])
+            ->assertJsonMissingPath('errors')
+            ->assertJsonPath('data.teamRound.clubhouse.id', (string) $otherClubhouse->id)
+            ->assertJsonPath('data.teamRound.clubhouse.users', null)
+            ->assertJsonPath('data.teamRound.clubhouse.invitations', null);
     }
 
     // Inviting
@@ -269,6 +301,44 @@ class ClubhouseMembershipTest extends TestCase
         $this->assertTrue($invitee->hasRole(Role::COACH->value));
         $this->assertSame(Role::COACH->value, $invitee->primaryRole->name);
         $this->assertNotNull($invitation->refresh()->accepted_at);
+    }
+
+    #[Test]
+    public function an_invitation_is_accepted_regardless_of_the_case_of_the_email(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $admin = $this->userInClubhouse($clubhouse, Role::CLUB_ADMIN);
+        $invitation = $this->invitationFor($clubhouse, $admin);
+        $invitee = $this->userWithoutClubhouse('Invitee@Example.com');
+
+        $this->actingAs($invitee, 'api');
+
+        $this->acceptMutation($invitation->token)
+            ->assertJsonMissingPath('errors')
+            ->assertJsonPath('data.acceptInvitation.status', 'ACCEPTED');
+
+        $this->assertSame($clubhouse->id, $invitee->refresh()->clubhouse_id);
+    }
+
+    #[Test]
+    public function a_user_cannot_accept_an_invitation_sent_to_another_email(): void
+    {
+        $clubhouse = Clubhouse::factory()->create();
+        $admin = $this->userInClubhouse($clubhouse, Role::CLUB_ADMIN);
+        $invitation = $this->invitationFor($clubhouse, $admin, Role::CLUB_ADMIN);
+        $otherUser = $this->userWithoutClubhouse('someone-else@example.com');
+
+        $this->actingAs($otherUser, 'api');
+
+        $this->acceptMutation($invitation->token)
+            ->assertGraphQLErrorMessage('Invitationen er sendt til en anden e-mail end den, du er logget ind med')
+            ->assertJsonPath('data.acceptInvitation', null);
+
+        $this->assertSame('pending', $invitation->refresh()->status);
+        $this->assertNull($otherUser->refresh()->clubhouse_id);
+        $this->assertCount(0, $otherUser->clubhouses);
+        setPermissionsTeamId($clubhouse->id);
+        $this->assertFalse($otherUser->hasRole(Role::CLUB_ADMIN->value));
     }
 
     #[Test]

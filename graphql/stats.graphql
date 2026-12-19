@@ -2,18 +2,18 @@ extend type Query {
     memberStats(
         "Member ID"
         id: ID!
-    ) : MemberStats! @field(resolver: "FlyCompany\\Stats\\GraphQL\\Queries\\PlayerStats@stats")
+    ) : MemberStats! @field(resolver: "FlyCompany\\Stats\\GraphQL\\Queries\\PlayerStats@stats") @guard
     membersStats(
         "Members ID"
         ids: [ID!]!
-    ) : [MemberStats!]! @field(resolver: "FlyCompany\\Stats\\GraphQL\\Queries\\PlayerStats@bulkStats")
+    ) : [MemberStats!]! @field(resolver: "FlyCompany\\Stats\\GraphQL\\Queries\\PlayerStats@bulkStats") @guard
     highestPointGain(
         clubhouseId: ID!
         category: Category!
         limit: Int!
         orderBy: SortOrder!
         vintages: [Vintage!]!
-    ) : [BarPoint] @field(resolver: "FlyCompany\\Stats\\GraphQL\\Queries\\PlayerStats@highestPointGain")
+    ) : [BarPoint] @field(resolver: "FlyCompany\\Stats\\GraphQL\\Queries\\PlayerStats@highestPointGain") @guard
     clubhouseStats(
         "Clubhouse Id"
         id: ID!

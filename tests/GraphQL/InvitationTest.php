@@ -29,12 +29,12 @@ class InvitationTest extends TestCase
         return $user->refresh();
     }
 
-    private function invitationFor(Clubhouse $clubhouse, User $inviter, string $role = 'coach'): Invitation
+    private function invitationFor(Clubhouse $clubhouse, User $inviter, string $role = 'coach', string $inviteeEmail = 'invitee@example.com'): Invitation
     {
         return Invitation::query()->create([
             'clubhouse_id' => $clubhouse->id,
             'invited_by' => $inviter->id,
-            'invitee_email' => 'invitee@example.com',
+            'invitee_email' => $inviteeEmail,
             'role' => $role,
         ]);
     }
@@ -196,8 +196,8 @@ class InvitationTest extends TestCase
     {
         $clubhouse = Clubhouse::factory()->create();
         $coach = $this->userInClubhouse($clubhouse, Role::COACH);
-        // Made before invitations were limited to the inviter's own roles
-        $invitation = $this->invitationFor($clubhouse, $coach, Role::CLUB_ADMIN->value);
+        // Sent to the coach's own email, before invitations were limited to the inviter's own roles
+        $invitation = $this->invitationFor($clubhouse, $coach, Role::CLUB_ADMIN->value, $coach->email);
 
         $this->actingAs($coach, 'api');
 
