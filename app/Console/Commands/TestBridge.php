@@ -32,6 +32,6 @@ class TestBridge extends Command
      */
     public function handle()
     {
-        BridgeToHorizon::dispatch($this->argument('club-id'))->onConnection('database');
+        BridgeToHorizon::dispatch((int) $this->argument('club-id'))->onConnection('database');
     }
 }

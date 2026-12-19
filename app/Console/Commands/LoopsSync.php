@@ -29,7 +29,7 @@ class LoopsSync extends Command
     public function handle(LoopsClient $client)
     {
         /** @var User $user */
-        foreach (User::query()->limit($this->option('limit'))->get() as $user) {
+        foreach (User::query()->limit((int) $this->option('limit'))->get() as $user) {
             $this->line($user->name.' - user_id:'.$user->id);
             $this->line('Updating contact...');
             LoopsUpdateContact::dispatch($user);

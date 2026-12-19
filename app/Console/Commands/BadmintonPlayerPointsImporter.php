@@ -37,7 +37,7 @@ class BadmintonPlayerPointsImporter extends Command
         if ($rankingList !== null) {
             $rankingList = RankingList::from($rankingList);
         }
-        BadmintonPlayerImportPoints::dispatchSync($this->argument('club-id'), $rankingList);
+        BadmintonPlayerImportPoints::dispatchSync((int) $this->argument('club-id'), $rankingList);
 
         return 0;
     }

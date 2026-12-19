@@ -29,7 +29,7 @@ class HousekeepingPointsRetention extends Command
      */
     public function handle()
     {
-        $before = $this->argument('before');
+        $before = (int) $this->argument('before');
         $limit = Carbon::now()->subMonths($before);
         $this->line("Deleting points older then {$limit}...");
         $deleted = Point::query()->where('version', '<', $limit)->delete();
