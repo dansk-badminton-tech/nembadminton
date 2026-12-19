@@ -156,7 +156,17 @@ export default {
                 return false
             }
 
-            if(this.seasonId === null){
+            if(this.version == null){
+                this.$buefy.snackbar.open({
+                    duration: 4000,
+                    position: 'is-top',
+                    type: 'is-danger',
+                    message: `Du mangler at vælge en rangliste`
+                })
+                return false
+            }
+
+            if(this.seasonId == null){
                 this.$buefy.snackbar.open({
                     duration: 4000,
                     position: 'is-top',
