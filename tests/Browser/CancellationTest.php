@@ -55,7 +55,7 @@ class CancellationTest extends DuskTestCase
 
             // 5. Submit a public cancellation
             $browser->visit(new PublicCancellationPage($uuid))
-                ->submitCancellation('Daniel Nygaar', 'daniel@example.com', 'I cannot play today');
+                ->submitCancellation('Daniel Nygaar', 'daniel@example.com', '<b>Syg</b> & træt');
 
             // 6. Verify finish page
             $browser->on(new PublicCancellationFinishPage($uuid))
@@ -67,7 +67,8 @@ class CancellationTest extends DuskTestCase
                 ->waitFor('@table')
                 ->assertSee('Daniel Nygaard')
                 ->click('@first-message-button')
-                ->waitForText('I cannot play today')
+                ->waitForText('<b>Syg</b> & træt')
+                ->assertMissing('.modal-card-body b')
                 ->press("OK");
 
             // 8. Update collector
