@@ -169,18 +169,6 @@ parameters:
 			path: app/GraphQL/Mutations/Invitation.php
 
 		-
-			message: '#^Parameter \#1 \$user of method App\\GraphQL\\Mutations\\Invitation\:\:assignRole\(\) expects App\\Models\\User, Illuminate\\Contracts\\Auth\\Authenticatable\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/GraphQL/Mutations/Invitation.php
-
-		-
-			message: '#^Parameter \#1 \$user of method App\\GraphQL\\Mutations\\Invitation\:\:connectClubhouse\(\) expects App\\Models\\User, Illuminate\\Contracts\\Auth\\Authenticatable\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/GraphQL/Mutations/Invitation.php
-
-		-
 			message: '#^Method App\\GraphQL\\Mutations\\Membership\:\:resetPlayerId\(\) has parameter \$args with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1

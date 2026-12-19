@@ -34,7 +34,7 @@ import {debounce} from "@/helpers.js";
 
 export default {
     name: "MemberSearchCancellation",
-    props: {modelValue: Object, clubs: Array},
+    props: {modelValue: Object, sharingId: String},
     data(){
         return {
             data: [],
@@ -60,8 +60,8 @@ export default {
     apollo: {
         membersCancellationSearch: {
             query: gql`
-                query membersCancellationSearch($clubIds: [Int!]!, $name: String) {
-                    membersCancellationSearch(clubIds: $clubIds, name: $name, first: 10) {
+                query membersCancellationSearch($sharingId: String!, $name: String) {
+                    membersCancellationSearch(sharingId: $sharingId, name: $name, first: 10) {
                         data{
                             id
                             name
@@ -72,8 +72,8 @@ export default {
             `,
             variables() {
                 return {
-                    clubIds: this.clubs.map(c => parseInt(c.id)),
-                    name: '%' + this.querySearchName + '%'
+                    sharingId: this.sharingId,
+                    name: this.querySearchName
                 };
             },
             result({data}) {

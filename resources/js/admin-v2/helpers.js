@@ -2,7 +2,6 @@ import {difference, uniq} from "lodash/array.js";
 import {isArray} from "lodash";
 import {formatBelowPlayers} from './views/team-fight/validation-status.js'
 import {isTooYoung, tooYoungMessage} from './views/team-fight/too-young.js'
-import {escapeHtml} from './views/common/plain-text.js'
 
 export function chunk(array, size) {
     const chunked_arr = [];
@@ -266,8 +265,8 @@ export function resolveToolTip(player, category, league, playingToHighCrossSquad
     }
     let resolveNames = (playerWithBelowPlayers) => {
         let names = formatBelowPlayers(playerWithBelowPlayers.belowPlayer, x => (x.category
-                                                                                 ? escapeHtml(x.category) + ': '
-                                                                                 : '') + '' + escapeHtml(x.name) + (x.balance
+                                                                                 ? x.category + ': '
+                                                                                 : '') + '' + x.name + (x.balance
                                                                                                         ? ' (Forskel: ' + x.balance
                                                                                 + ')'
                                                                                                         : ''))

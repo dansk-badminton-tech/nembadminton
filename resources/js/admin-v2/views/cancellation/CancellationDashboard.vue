@@ -1,5 +1,4 @@
 <script>
-import {escapeHtml} from "@/views/common/plain-text.js";
 import HeroBar from "@/components/HeroBar.vue";
 import TitleBar from "@/components/TitleBar.vue";
 import cancellationCollectorQuery from "../../../queries/cancellationCollector.gql";
@@ -8,6 +7,7 @@ import gql from "graphql-tag";
 import TeamMatchCalendar from "@/views/calendar/TeamMatchCalendar.vue";
 import ME from "../../../queries/me.gql";
 import moment from "moment";
+import {plainText} from "@/views/cancellation/plain-text.js";
 
 const now = new Date()
 now.setHours(0, 0, 0, 0)
@@ -157,7 +157,7 @@ export default {
         showMessage(row) {
             this.$buefy.dialog.alert({
                                          title: 'Besked',
-                                         message: row.message || 'Ingen besked tilgængelig.',
+                                         message: row.message ? plainText(row.message) : 'Ingen besked tilgængelig.',
                                          confirmText: 'OK',
                                          type: 'is-info',
                                          canCancel: true
@@ -166,7 +166,7 @@ export default {
         showEmail(row) {
             this.$buefy.dialog.alert({
                                          title: 'Email som har meldt afbud',
-                                         message: escapeHtml(row.email || 'Ingen email tilgængelig.'),
+                                         message: row.email ? plainText(row.email) : 'Ingen email tilgængelig.',
                                          confirmText: 'OK',
                                          type: 'is-info',
                                          canCancel: true
