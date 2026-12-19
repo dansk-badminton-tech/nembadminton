@@ -1,4 +1,5 @@
 <script>
+import {html} from "@/views/common/plain-text.js";
 import CardComponent from "@/components/CardComponent.vue";
 import CreateInvitationModal from "@/views/club-house/CreateInvitationModal.vue";
 import EditRolesModal from "@/views/club-house/EditRolesModal.vue";
@@ -27,7 +28,7 @@ export default {
         confirmResetPlayerId(user) {
             this.$buefy.dialog.confirm({
                 title: 'Nulstil BadmintonID',
-                message: `Er du sikker på at du vil nulstille BadmintonID for <strong>${user.name}</strong>?`,
+                message: html`Er du sikker på at du vil nulstille BadmintonID for <strong>${user.name}</strong>?`,
                 type: 'is-warning',
                 hasIcon: true,
                 icon: 'alert',

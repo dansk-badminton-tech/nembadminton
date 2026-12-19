@@ -92,6 +92,7 @@
 </template>
 
 <script>
+import {html} from "@/views/common/plain-text.js";
 import gql from "graphql-tag";
 import TeamsQuery from "../../../queries/teams.gql";
 import SeasonsQuery from "../../../queries/seasons.graphql";
@@ -191,7 +192,7 @@ export default {
         confirmDelete(team) {
             this.$buefy.dialog.confirm({
                 title: 'Slet hold',
-                message: `Er du sikker på, at du vil slette "${team.name}"?`,
+                message: html`Er du sikker på, at du vil slette "${team.name}"?`,
                 confirmText: 'Slet',
                 cancelText: 'Annuller',
                 type: 'is-danger',

@@ -57,6 +57,7 @@
 </template>
 
 <script>
+import {html} from "@/views/common/plain-text.js";
 import { defineComponent } from 'vue'
 import {debounce, extractErrors} from '@/helpers.js'
 import {currentUser, setUser} from '@/store/user'
@@ -158,7 +159,7 @@ export default defineComponent({
         this.$buefy.snackbar.open({
           duration: 5000,
           type: 'is-danger',
-          message: "Kunne ikke opdater din profil. " + errors.join(', ')
+          message: html`Kunne ikke opdater din profil. ${errors}`
         })
       }).finally(() => {
         this.isLoading = false
