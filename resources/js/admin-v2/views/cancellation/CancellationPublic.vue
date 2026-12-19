@@ -4,6 +4,7 @@ import {getCurrentSeason} from "@/helpers.js";
 import Teams from "@/views/cancellation/Teams.vue";
 import MemberSearchCancellation from "./MemberSearchCancellation.vue";
 import TeamMatchCalendar from "@/views/calendar/TeamMatchCalendar.vue";
+import {plainText} from "@/views/cancellation/plain-text.js";
 
 export default {
     name: "CancellationPublic",
@@ -175,7 +176,7 @@ export default {
                                                 ${resolveSelectedDatesIntoHtml}
                                                </ul>
                                                <hr>
-                                               Besked: ${this.form.additionalInfo || 'Ingen besked'}
+                                               Besked: ${this.form.additionalInfo ? plainText(this.form.additionalInfo) : 'Ingen besked'}
                                                </div>`,
                                                cancelText: 'Tilbage',
                                                confirmText: 'Send afbud',
@@ -199,7 +200,7 @@ export default {
         <b-loading v-model="$apollo.queries.badmintonPlayerTeamFightsBulk.loading"></b-loading>
         <form @submit.prevent="confirmCancellation">
             <b-field label="Vælg spiller" message="Der kan kun søges på spillere fra badmintonplayer.dk.">
-                <MemberSearchCancellation dusk="player-search" v-model="form.selectedPlayer" :clubs="cancellationCollectorPublic.clubs"></MemberSearchCancellation>
+                <MemberSearchCancellation dusk="player-search" v-model="form.selectedPlayer" :sharing-id="sharingId"></MemberSearchCancellation>
             </b-field>
             <b-field label="Din email" message="Hertil sendes en kvittering.">
                 <b-input dusk="email-input" placeholder="badminton@badminton.dk" type="email" v-model="form.email" required/>

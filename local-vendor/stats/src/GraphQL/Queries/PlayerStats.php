@@ -6,9 +6,11 @@ namespace FlyCompany\Stats\GraphQL\Queries;
 
 use App\Models\Clubhouse;
 use App\Models\Member;
+use App\Models\User;
 use FlyCompany\Members\Enums\Category;
 use FlyCompany\Stats\Stats;
 use GraphQL\Type\Definition\ResolveInfo;
+use Illuminate\Auth\Access\AuthorizationException;
 use Nuwave\Lighthouse\Support\Contracts\GraphQLContext;
 
 class PlayerStats
@@ -46,6 +48,13 @@ class PlayerStats
 
     public function highestPointGain($root, array $args, GraphQLContext $context, ResolveInfo $resolveInfo)
     {
+        /** @var User|null $user */
+        $user = $context->user();
+
+        if ((int) $args['clubhouseId'] !== (int) $user?->clubhouse_id) {
+            throw new AuthorizationException;
+        }
+
         $clubhouse = Clubhouse::query()->findOrFail($args['clubhouseId']);
 
         return $this->stats->getLowToHighestPoints($clubhouse->clubs()->pluck('id')->toArray(), Category::tryFrom($args['category']), $args['limit'], $args['orderBy'], $args['vintages']);
