@@ -51,11 +51,6 @@ class TeamFightCreatePage extends Page
         Assert::assertFalse($browser->script("return document.querySelector(\"[dusk='team-fight-round-input']\").checkValidity();")[0]);
     }
 
-    public function assertInvalidSeason(Browser $browser): void
-    {
-        Assert::assertFalse($browser->script("return document.querySelector(\"[dusk='team-fight-season-select-wrapper'] select\").checkValidity();")[0]);
-    }
-
     public function clearSeason(Browser $browser): void
     {
         $browser->waitUsing(5, 100, fn () => (bool) $browser->script("return document.querySelector(\"[dusk='team-fight-season-select-wrapper'] select\").value;")[0]);
@@ -73,11 +68,6 @@ class TeamFightCreatePage extends Page
             select.value = '';
             select.dispatchEvent(new Event('change', {bubbles: true}));
         JS);
-    }
-
-    public function assertInvalidRanking(Browser $browser): void
-    {
-        Assert::assertFalse($browser->script("return document.querySelector(\"[dusk='team-fight-ranking-select']\").checkValidity();")[0]);
     }
 
     /**
