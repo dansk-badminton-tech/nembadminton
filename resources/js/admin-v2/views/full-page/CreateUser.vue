@@ -60,6 +60,7 @@
 </template>
 
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import gql from "graphql-tag"
 import CardComponent from "../../components/CardComponent.vue";
 import BadmintonPlayerClubs from "@/components/badminton-player/BadmintonPlayerClubs.vue";
@@ -131,7 +132,7 @@ export default {
                         {
                             duration: 6000,
                             type: 'is-danger',
-                            message: `Kunne ikke oprette bruger. <br />` + errors.join('<br />')
+                            message: `Kunne ikke oprette bruger. <br />` + errors.map(escapeHtml).join('<br />')
                         })
                 }).finally(
                 () => {

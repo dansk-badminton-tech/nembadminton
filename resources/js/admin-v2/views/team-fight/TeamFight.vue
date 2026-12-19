@@ -192,6 +192,7 @@
 </template>
 
 <script>
+import {escapeHtml, html} from "@/views/common/plain-text.js";
 import gql from "graphql-tag"
 import {computed, markRaw} from "vue"
 import {
@@ -510,7 +511,7 @@ export default {
             const sourceName = this.currentScenario ? this.currentScenario.name : 'den officielle opstilling';
             this.$buefy.dialog.prompt({
                 title: 'Nyt scenarie',
-                message: `Indtast navn på det nye scenarie (kopieres fra "${sourceName}"):`,
+                message: html`Indtast navn på det nye scenarie (kopieres fra "${sourceName}"):`,
                 placeholder: 'F.eks. Plan B - Hvis Nikolaj er skadet',
                 inputAttrs: {
                     maxlength: 255
@@ -534,7 +535,7 @@ export default {
                 duration: 5000,
                 type: 'is-danger',
                 queue: false,
-                message: [LINEUP_EDIT_MESSAGES[error.operation], ...details].join(' ')
+                message: escapeHtml([LINEUP_EDIT_MESSAGES[error.operation], ...details].join(' '))
             })
         },
         selectScenario(scenario) {
@@ -548,7 +549,7 @@ export default {
             try {
                 const scenario = await this.session.createScenario(name.trim());
                 this.$buefy.toast.open({
-                    message: `Scenariet "${scenario.name}" blev oprettet.`,
+                    message: html`Scenariet "${scenario.name}" blev oprettet.`,
                     type: 'is-success'
                 });
             } catch (e) {
@@ -564,7 +565,7 @@ export default {
             const name = this.currentScenario.name;
             this.$buefy.dialog.confirm({
                 title: 'Gør til officiel opstilling',
-                message: `Er du sikker på, at du vil gøre "${name}" til den officielle holdopstilling? Den nuværende officielle opstilling bevares som et udkast.`,
+                message: html`Er du sikker på, at du vil gøre "${name}" til den officielle holdopstilling? Den nuværende officielle opstilling bevares som et udkast.`,
                 confirmText: 'Gør officiel',
                 cancelText: 'Annuller',
                 type: 'is-success',
@@ -582,7 +583,7 @@ export default {
             try {
                 await this.session.promoteScenario();
                 this.$buefy.toast.open({
-                    message: `"${name}" er nu den officielle holdopstilling.`,
+                    message: html`"${name}" er nu den officielle holdopstilling.`,
                     type: 'is-success'
                 });
             } catch (e) {
@@ -597,7 +598,7 @@ export default {
             }
             this.$buefy.dialog.prompt({
                 title: 'Omdøb scenarie',
-                message: `Indtast nyt navn for scenariet "${scenario.name}":`,
+                message: html`Indtast nyt navn for scenariet "${scenario.name}":`,
                 placeholder: 'F.eks. Plan B',
                 inputAttrs: {
                     maxlength: 255,
@@ -618,7 +619,7 @@ export default {
             try {
                 await this.session.renameScenario(name.trim());
                 this.$buefy.toast.open({
-                    message: `Scenariet blev omdøbt til "${name.trim()}".`,
+                    message: html`Scenariet blev omdøbt til "${name.trim()}".`,
                     type: 'is-success'
                 });
             } catch (e) {
@@ -634,7 +635,7 @@ export default {
             const name = scenario.name;
             this.$buefy.dialog.confirm({
                 title: 'Slet scenarie',
-                message: `Er du sikker på, at du vil slette udkastet "${name}"? Alle holdopstillinger i dette udkast vil gå tabt.`,
+                message: html`Er du sikker på, at du vil slette udkastet "${name}"? Alle holdopstillinger i dette udkast vil gå tabt.`,
                 confirmText: 'Slet',
                 cancelText: 'Annuller',
                 type: 'is-danger',
@@ -652,7 +653,7 @@ export default {
             try {
                 await this.session.deleteScenario();
                 this.$buefy.toast.open({
-                    message: `Udkastet "${scenario.name}" blev slettet.`,
+                    message: html`Udkastet "${scenario.name}" blev slettet.`,
                     type: 'is-success'
                 });
             } catch (e) {

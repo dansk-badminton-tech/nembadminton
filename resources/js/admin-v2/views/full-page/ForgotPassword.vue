@@ -31,6 +31,7 @@
 </template>
 
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import gql from "graphql-tag";
 import {extractErrors} from "@/helpers";
 import CardComponent from "../../components/CardComponent.vue";
@@ -73,7 +74,7 @@ export default {
                     {
                         duration: 6000,
                         type: 'is-danger',
-                        message: `Kunne ikke finde din email :( <br />` + errors.join('<br />')
+                        message: `Kunne ikke finde din email :( <br />` + errors.map(escapeHtml).join('<br />')
                     })
             }).finally(() => {
                 this.loading = false

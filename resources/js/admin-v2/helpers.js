@@ -258,40 +258,40 @@ export function highlight(playingToHighCrossSquads, playingToHighInSquad, player
     return {};
 }
 
-export function resolveToolTip(player, category, league, playingToHighCrossSquads, playingToHighInSquad, tooYoungPlayers = [], seasonStartYear = null) {
-    let msg = []
+/**
+ * The sections of a placed player's validation tooltip, rendered by ValidationTooltip.vue.
+ * Each section is {text, bold, lines}: a message, optionally followed by one line per player.
+ */
+export function validationTooltipSections(player, category, league, playingToHighCrossSquads, playingToHighInSquad, tooYoungPlayers = [], seasonStartYear = null) {
+    const sections = []
+    const section = (text, {bold = false, lines = []} = {}) => sections.push({text, bold, lines})
     if (isTooYoung(tooYoungPlayers, player)) {
-        msg.push("<b>" + tooYoungMessage(seasonStartYear) + "</b>")
+        section(tooYoungMessage(seasonStartYear), {bold: true})
     }
-    let resolveNames = (playerWithBelowPlayers) => {
-        let names = formatBelowPlayers(playerWithBelowPlayers.belowPlayer, x => (x.category
-                                                                                 ? x.category + ': '
-                                                                                 : '') + '' + x.name + (x.balance
-                                                                                                        ? ' (Forskel: ' + x.balance
-                                                                                + ')'
-                                                                                                        : ''))
-        return names.join('<br />')
-    }
+    const belowPlayerLines = (playerWithBelowPlayers) => formatBelowPlayers(
+        playerWithBelowPlayers.belowPlayer,
+        x => (x.category ? x.category + ': ' : '') + x.name + (x.balance ? ' (Forskel: ' + x.balance + ')' : '')
+    )
     let playerWithBelowPlayersCrossSquads = getPlayingToHighByBadmintonPlayerId(playingToHighCrossSquads, player)
     let playerWithBelowPlayersSquad = getPlayingToHighByBadmintonPlayerId(playingToHighInSquad, player, category)
     if (playerWithBelowPlayersSquad !== undefined || playerWithBelowPlayersCrossSquads !== undefined) {
         if (isYoungPlayer(player, null)) {
-            msg.push("OBS: U15/U17/U19 spiller");
+            section("OBS: U15/U17/U19 spiller")
         }
     }
     if (playerWithBelowPlayersCrossSquads !== undefined) {
-        msg.push("<b>Spiller på for lavt hold:</b> <br/>" + resolveNames(playerWithBelowPlayersCrossSquads));
+        section("Spiller på for lavt hold:", {bold: true, lines: belowPlayerLines(playerWithBelowPlayersCrossSquads)})
     }
     if (playerWithBelowPlayersSquad !== undefined) {
         if (!playerWithBelowPlayersSquad.isYouthPlayer && playerWithBelowPlayersSquad.hasYouthPlayerPartner) {
-            msg.push("OBS: Har U15/U17/U19 makker")
+            section("OBS: Har U15/U17/U19 makker")
         }
-        msg.push("<b>Spiller for højt på holdet i kategorien:</b> <br />" + resolveNames(playerWithBelowPlayersSquad))
+        section("Spiller for højt på holdet i kategorien:", {bold: true, lines: belowPlayerLines(playerWithBelowPlayersSquad)})
     }
     if(!hasPointsInCategory(player, category)) {
-        msg.push("Ingen point i kategorien. Spilleren skal være indplaceret i kategori ranglisten")
+        section("Ingen point i kategorien. Spilleren skal være indplaceret i kategori ranglisten")
     }
-    return msg.join("<br />--------<br />");
+    return sections
 }
 
 export function isDoubleCategory(category) {

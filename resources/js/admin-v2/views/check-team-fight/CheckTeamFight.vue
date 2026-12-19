@@ -137,7 +137,7 @@
                             :key="player.name+props.row.category"
                             :active="isPlayingToHighInLevel(player) || isPlayingToHighInCategory(player, props.row.category) || isTooYoung(player)">
                             <template v-slot:content>
-                                <span v-html="resolveLabel(player, props.row.category, team.squad.league)"></span>
+                                <validation-tooltip :sections="tooltipSections(player, props.row.category, team.squad.league)"/>
                             </template>
                             <p v-bind:class="highlight(player, props.row.category)">{{ player.name }}
                                 ({{findPositions(player, props.row.category) }})
@@ -159,6 +159,7 @@
 </template>
 
 <script>
+import {html} from "@/views/common/plain-text.js";
 import BadmintonPlayerClubs from "../../components/badminton-player/BadmintonPlayerClubs.vue";
 import BadmintonPlayerTeamFights from "../../components/badminton-player/BadmintonPlayerTeamFights.vue";
 import gql from "graphql-tag";
@@ -168,7 +169,7 @@ import {
     highlight as simpleHighlight,
     isPlayingToHighByBadmintonPlayerId,
     isYoungPlayer,
-    resolveToolTip,
+    validationTooltipSections,
     swapObject
 } from "../../helpers";
 import BadmintonPlayerTeamsMultiSelect from "../../components/badminton-player/BadmintonPlayerTeamsMultiSelect.vue";
@@ -176,6 +177,7 @@ import RankingListDropdown from "../../components/ranking-list-dropdown/RankingL
 import OptionalRanking from "./OptionalRanking.vue";
 import {determineBadmintonMatchWinner} from "./score.js";
 import ValidationStatus from "@/views/team-fight/ValidationStatus.vue";
+import ValidationTooltip from "@/views/team-fight/ValidationTooltip.vue";
 import {isTooYoung} from "../team-fight/too-young.js";
 import ValidateReservesMutation from "../../../queries/validateReserves.graphql";
 import {filterYouthFromLevel, hasInvalidCategory, hasInvalidLevel, wrapInTeamAndSquads, wrapSquadsInTeamWithoutLeague} from "../team-fight/helper";
@@ -184,6 +186,7 @@ export default {
     name: "CheckTeamFight",
     components: {
         ValidationStatus,
+        ValidationTooltip,
         OptionalRanking,
         RankingListDropdown,
         BadmintonPlayerTeamsMultiSelect,
@@ -334,8 +337,8 @@ export default {
             const droppedOnRowIndex = payload.index
             swapObject(this.selectedTeamMatches, this.draggingRowIndex, droppedOnRowIndex)
         },
-        resolveLabel(player, category, league) {
-            return resolveToolTip(player, category, league, this.currentPlayingToHighInLevel, this.currentPlayingToHighInCategory, this.tooYoungPlayers, parseInt(this.season))
+        tooltipSections(player, category, league) {
+            return validationTooltipSections(player, category, league, this.currentPlayingToHighInLevel, this.currentPlayingToHighInCategory, this.tooYoungPlayers, parseInt(this.season))
         },
         isTooYoung(player) {
             return isTooYoung(this.tooYoungPlayers, player);
@@ -462,7 +465,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateCrossSquads) <br/> ${error.graphQLErrors.map((error) => {return error.message}).join(', ')}`,
+                    message: html`Noget gik galt under valideringen af holdet (validateCrossSquads) <br/> ${error.graphQLErrors.map((error) => error.message)}`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })
@@ -503,7 +506,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateSquads) <br/> ${error.graphQLErrors.map((error) => {return error.message}).join(', ')}`,
+                    message: html`Noget gik galt under valideringen af holdet (validateSquads) <br/> ${error.graphQLErrors.map((error) => error.message)}`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })
@@ -534,7 +537,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateTooYoungPlayers) <br/> ${error.graphQLErrors.map((error) => {return error.message}).join(', ')}`,
+                    message: html`Noget gik galt under valideringen af holdet (validateTooYoungPlayers) <br/> ${error.graphQLErrors.map((error) => error.message)}`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })
@@ -553,7 +556,7 @@ export default {
             .catch((error) => {
                 this.$buefy.toast.open({
                     duration: 5000,
-                    message: `Noget gik galt under valideringen af holdet (validateReserves)`,
+                    message: html`Noget gik galt under valideringen af holdet (validateReserves)`,
                     position: 'is-bottom',
                     type: 'is-danger'
                 })
