@@ -18,6 +18,7 @@ import { defineComponent } from 'vue'
 import gql from 'graphql-tag'
 import { setAuthToken } from '../../../auth'
 import { extractErrors } from '@/helpers'
+import { escapeHtml, html } from '@/views/common/plain-text.js'
 
 const GOOGLE_SDK_URL = 'https://accounts.google.com/gsi/client'
 
@@ -127,9 +128,7 @@ export default defineComponent({
                     if (tokenEmail !== currentEmail) {
                         this.loading = false
                         this.showError(
-                            "Den valgte Google-konto har en anden email end din nuværende konto. Vælg en konto med email '" +
-                                this.currentUserEmail +
-                                "'.",
+                            html`Den valgte Google-konto har en anden email end din nuværende konto. Vælg en konto med email '${this.currentUserEmail}'.`,
                         )
                         return
                     }
@@ -160,7 +159,7 @@ export default defineComponent({
                 })
                 .catch(({ graphQLErrors }) => {
                     const errors = extractErrors(graphQLErrors)
-                    const detail = errors.length > 0 ? '<br />' + errors.join('<br />') : ''
+                    const detail = errors.length > 0 ? '<br />' + errors.map(escapeHtml).join('<br />') : ''
                     this.showError('Kunne ikke tilknytte Google-konto. Prøv igen.' + detail)
                 })
                 .finally(() => {

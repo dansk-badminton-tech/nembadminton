@@ -18,6 +18,7 @@
 </template>
 
 <script>
+import {escapeHtml} from "@/views/common/plain-text.js";
 import { defineComponent } from 'vue'
 import gql from 'graphql-tag'
 import { setAuthToken } from '../../../auth'
@@ -153,7 +154,7 @@ export default defineComponent({
                 })
                 .catch(({ graphQLErrors }) => {
                     const errors = extractErrors(graphQLErrors)
-                    const detail = errors.length > 0 ? '<br />' + errors.join('<br />') : ''
+                    const detail = errors.length > 0 ? '<br />' + errors.map(escapeHtml).join('<br />') : ''
                     this.$buefy.snackbar.open({
                         duration: 6000,
                         type: 'is-danger',

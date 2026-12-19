@@ -40,6 +40,7 @@
 </template>
 
 <script>
+import {html} from "@/views/common/plain-text.js";
 import {debounce, findPositions, resolveGenderFromCategory, slugify} from "../../helpers";
 import gql from 'graphql-tag'
 import {groupBy} from "lodash/collection";
@@ -102,7 +103,7 @@ export default {
                     this.$buefy.snackbar.open({
                         duration: 4000,
                         type: 'is-danger',
-                        message: `Kunne ikke hente spillere fra holdrunde: ${error.message}`
+                        message: html`Kunne ikke hente spillere fra holdrunde: ${error.message}`
                     })
                 }else{
                     this.memberSearchTeamFightResult = data.memberSearchTeamFight.data
