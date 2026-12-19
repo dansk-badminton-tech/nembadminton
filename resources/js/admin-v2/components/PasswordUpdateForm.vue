@@ -61,6 +61,7 @@
 </template>
 
 <script>
+import {html} from "@/views/common/plain-text.js";
 import { defineComponent } from 'vue'
 import CardComponent from '@/components/CardComponent.vue'
 import gql from "graphql-tag";
@@ -116,7 +117,7 @@ export default defineComponent({
             this.$buefy.snackbar.open({
                 duration: 2000,
                 type: 'is-danger',
-                message: errors.join(', ')
+                message: html`${errors}`
                                       })
         })
             .finally(() => {

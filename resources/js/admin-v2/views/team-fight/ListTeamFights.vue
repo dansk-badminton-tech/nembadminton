@@ -74,6 +74,7 @@
         <CreateTeamFightAction v-if="teams?.data?.length === 0"></CreateTeamFightAction>
 </template>
 <script>
+import {html} from "@/views/common/plain-text.js";
 import gql from "graphql-tag";
 import CreateTeamFightAction from "./CreateTeamFightAction.vue";
 import {subAYear, getCurrentSeasonStart, addAYear} from "../../helpers";
@@ -184,7 +185,7 @@ export default {
                                 {
                                     duration: 5000,
                                     type: 'is-success',
-                                    message: "Holdrunden kopiret. Den hedder \"" + data?.copyTeamRound?.name + "\""
+                                    message: html`Holdrunden kopiret. Den hedder "${data?.copyTeamRound?.name}"`
                                 })
                             this.$apollo.queries.teams.refetch()
                         })
