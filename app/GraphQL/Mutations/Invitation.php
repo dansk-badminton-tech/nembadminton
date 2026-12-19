@@ -7,6 +7,7 @@ use App\Models\Invitation as InvitationModel;
 use App\Models\User;
 use GraphQL\Error\UserError;
 use GraphQL\Type\Definition\ResolveInfo;
+use Illuminate\Support\Facades\Gate;
 use Nuwave\Lighthouse\Support\Contracts\GraphQLContext;
 
 class Invitation
@@ -22,6 +23,15 @@ class Invitation
 
         if (! $this->isSentTo($user, $invitation)) {
             throw new UserError('Invitationen er sendt til en anden e-mail end den, du er logget ind med');
+        }
+
+        // An invitation is for someone else; the inviter keeps the roles they have
+        if ((int) $invitation->invited_by === (int) $user->getAuthIdentifier()) {
+            throw new UserError('Du kan ikke acceptere en invitation, du selv har sendt');
+        }
+
+        if (! $this->inviterCanGrantRole($invitation)) {
+            throw new UserError('Invitationen er ikke længere gyldig');
         }
 
         $invitation->accept();
@@ -55,6 +65,19 @@ class Invitation
         }
 
         return $invitation;
+    }
+
+    /**
+     * The inviter may still give the invitation's role in its Clubhouse. This also
+     * catches invitations sent before invitations were limited to the inviter's roles.
+     */
+    private function inviterCanGrantRole(InvitationModel $invitation): bool
+    {
+        $inviter = $invitation->inviter;
+        setPermissionsTeamId($invitation->clubhouse_id);
+        $inviter->unsetRelation('roles');
+
+        return Gate::forUser($inviter)->allows('create', [InvitationModel::class, ['role' => $invitation->role]]);
     }
 
     private function isSentTo(User $user, InvitationModel $invitation): bool
