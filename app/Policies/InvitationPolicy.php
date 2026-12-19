@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\Role;
 use App\Models\Invitation;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -34,11 +35,23 @@ class InvitationPolicy
     }
 
     /**
-     * Determine whether the user can create models.
+     * Determine whether the user can invite someone to the given role: only to
+     * a role the user holds in their Clubhouse, or one below it.
+     *
+     * @param  array{role?: string|null}  $args
      */
-    public function create(User $user): bool
+    public function create(User $user, array $args = []): bool
     {
-        return false;
+        $role = Role::tryFrom((string) ($args['role'] ?? ''));
+        if ($role === null) {
+            return false;
+        }
+
+        // Roles in the User's current Clubhouse: SetClubhouseId sets the permission team per request
+        return $user->getRoleNames()
+            ->map(fn (string $name) => Role::tryFrom($name))
+            ->filter()
+            ->contains(fn (Role $held) => $held->canGrant($role));
     }
 
     /**
