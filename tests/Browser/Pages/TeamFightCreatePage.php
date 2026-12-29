@@ -51,6 +51,17 @@ class TeamFightCreatePage extends Page
         Assert::assertFalse($browser->script("return document.querySelector(\"[dusk='team-fight-round-input']\").checkValidity();")[0]);
     }
 
+    /** A required select showing its placeholder is invalid, so the browser blocks the submit. */
+    public function assertInvalidSeason(Browser $browser): void
+    {
+        $browser->waitUsing(5, 100, fn () => $browser->script("return document.querySelector(\"[dusk='team-fight-season-select-wrapper'] select\").checkValidity();")[0] === false);
+    }
+
+    public function assertInvalidRanking(Browser $browser): void
+    {
+        $browser->waitUsing(5, 100, fn () => $browser->script("return document.querySelector(\"[dusk='team-fight-ranking-select']\").checkValidity();")[0] === false);
+    }
+
     public function clearSeason(Browser $browser): void
     {
         $browser->waitUsing(5, 100, fn () => (bool) $browser->script("return document.querySelector(\"[dusk='team-fight-season-select-wrapper'] select\").value;")[0]);
@@ -190,6 +201,7 @@ class TeamFightCreatePage extends Page
     public function selectSeason(Browser $browser, int $seasonId): void
     {
         $browser->waitFor('@season-select')
+            ->waitUsing(10, 100, fn () => (bool) $browser->script("return Array.from(document.querySelector(\"[dusk='team-fight-season-select-wrapper'] select\").options).some(option => option.value === '{$seasonId}');")[0])
             ->script("
                 var sel = document.querySelector(\"[dusk='team-fight-season-select-wrapper'] select\");
                 sel.value = '{$seasonId}';
