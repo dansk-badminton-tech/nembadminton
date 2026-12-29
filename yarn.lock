@@ -864,10 +864,10 @@ browserslist@^4.24.0:
     node-releases "^2.0.64"
     update-browserslist-db "^1.4.0"
 
-buefy@^3:
-  version "3.1.1"
-  resolved "https://registry.yarnpkg.com/buefy/-/buefy-3.1.1.tgz#f8119485ddd9a4732dc773a3b884e8fc85b3ec1a"
-  integrity sha512-iCGjLGkkafdZR5XPSJE7QTIFo4TJbsL6dxOP9Vf01KqLcxA4Jj4ydm00ewyLqVDFXuxxHIRYV+SmDUMbq41Qmw==
+buefy@^3.4.1:
+  version "3.4.1"
+  resolved "https://registry.yarnpkg.com/buefy/-/buefy-3.4.1.tgz#4d4a01bfbd02e57695f18ff37a239fbf26282288"
+  integrity sha512-5sn2mMqsSthl9h5+eLqPGrvMD1qMSfCJdNullCVvbg/XGd9NSTSYIpF1eNyc6mkuj1BXB36ZtDT3xQC8UeQp+Q==
   dependencies:
     bulma "^1.0.4"
 
