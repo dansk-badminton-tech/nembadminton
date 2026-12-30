@@ -51,6 +51,14 @@ class HomepageShowcaseSeeder extends Seeder
         'Rufus Clearby' => [1748, 1830, 1790],
         'Alfred Fjerbæk' => [1702, 1794, 1733],
         'Kasimir Nethus' => [1655, 1716, 1698],
+        'Anton Fjerdal' => [1618, 1690, 1641],
+        'Birk Smedslag' => [1584, 1655, 1602],
+        'Carlo Netbjerg' => [1541, 1612, 1577],
+        'Elias Ketsmark' => [1497, 1570, 1533],
+        'Frode Banehøj' => [1452, 1523, 1480],
+        'Gorm Dropslund' => [1406, 1481, 1437],
+        'Holger Servbæk' => [1363, 1429, 1395],
+        'Ivar Linjedal' => [1318, 1386, 1340],
     ];
 
     private const WOMEN = [
