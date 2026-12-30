@@ -6,6 +6,8 @@
 # Usage:
 #   bin/preview        (Re)build the frontend, start fresh and print the URL
 #   bin/preview down   Stop the preview
+#   PREVIEW_SEEDER=HomepageShowcaseSeeder bin/preview
+#                      The same with an invented club, for public screenshots
 set -eo pipefail
 cd "$(dirname "$0")/.."
 
@@ -33,7 +35,7 @@ compose run --rm --no-deps --entrypoint php dusk \
   artisan lighthouse:clear-schema-cache --env=dusk.local
 compose up -d dusk-serve
 compose run --rm --no-deps --entrypoint php dusk \
-  artisan migrate --force --seed --seeder=PreviewDataSeeder --env=dusk.local
+  artisan migrate --force --seed --seeder="${PREVIEW_SEEDER:-PreviewDataSeeder}" --env=dusk.local
 
 port=$(compose port dusk-serve 80)
 cat <<EOF
